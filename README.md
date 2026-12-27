@@ -13,6 +13,8 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License"></a>
 </p>
 
+![ideonq-clinic demo](docs/demo.gif)
+
 [**▶ 웹에서 인터랙티브 데모 체험하기 · Launch the interactive web demo**](https://ideonq-clinic.vercel.app)
 
 > **Public demonstration only.** Every person, record, schedule, clinic, and event shown here is invented. This repository contains **no production backend, real health records, authentication system, database schema, credentials, or deployment configuration.**
