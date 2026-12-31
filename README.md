@@ -1,8 +1,16 @@
-# IDEONQ Clinic — 병원 접수·대기열·예약 일정 관리 UI 데모 (Clinic Management UI Showcase)
+<p align="center">
+  <strong>English</strong> |
+  <a href="./README.ko.md">한국어</a> |
+  <a href="./README.ja.md">日本語</a> |
+  <a href="./README.zh-CN.md">简体中文</a> |
+  <a href="./README.es.md">Español</a> |
+  <a href="./README.de.md">Deutsch</a> |
+  <a href="./README.fr.md">Français</a>
+</p>
 
-[한국어](#한국어) | [English](#english)
+# IDEONQ Clinic — Clinic reception, waiting queue, and appointment schedule management UI demo (Clinic Management UI Showcase)
 
-병원 접수·대기열, 예약·진료실 일정, 가상 차트, 직원 운영 체크리스트 흐름을 보여주는 **오프라인 정적 웹 데모**입니다. A dependency-free vanilla JavaScript **clinic management UI prototype** that keeps every interaction in browser memory and uses only synthetic data.
+This is an **offline static web demo** that shows clinic reception and waiting-queue flows, appointment and exam-room schedules, sample charts, and staff operations checklists. A dependency-free vanilla JavaScript **clinic management UI prototype** that keeps every interaction in browser memory and uses only synthetic data.
 
 <p>
   <a href="https://github.com/homesweetlove/ideonq-clinic/actions/workflows/verify.yml"><img src="https://github.com/homesweetlove/ideonq-clinic/actions/workflows/verify.yml/badge.svg" alt="Verify public showcase"></a>
@@ -15,43 +23,49 @@
 
 ![ideonq-clinic demo](docs/demo.gif)
 
-[**▶ 웹에서 인터랙티브 데모 체험하기 · Launch the interactive web demo**](https://ideonq-clinic.vercel.app)
+[**▶ Launch the interactive web demo**](https://ideonq-clinic.vercel.app)
 
 > **Public demonstration only.** Every person, record, schedule, clinic, and event shown here is invented. This repository contains **no production backend, real health records, authentication system, database schema, credentials, or deployment configuration.**
 
-## 한국어
+IDEONQ Clinic Public Showcase is a standalone static web demo that introduces the product direction and screen flows of IDEONQ Clinic. It is not a project that publishes a real medical-institution operations system or uses real patient information.
 
-IDEONQ Clinic의 제품 방향과 화면 흐름을 소개하는 독립형 정적 웹 데모입니다. 실제 의료기관 운영 시스템을 공개하거나 실환자 정보를 사용하는 프로젝트가 아닙니다.
+**[Launch the interactive web demo](https://ideonq-clinic.vercel.app)** — includes a four-step guided workflow, responsive layout, and synthetic chart drawer.
+
+- No API calls, sign-in, cookies, analytics, browser storage, or external dependencies.
+- All sample patients, appointments and clinic names are explicitly fictional.
+- Changes remain in memory and are reset on refresh.
+- Switching roles only changes the demonstration UI; it does not implement authorization.
+- The private clinical backend, source history, database migrations, credentials, and operations configuration are **not included**.
 
 ### Features
 
-- **대시보드** — 접수, 대기, 진료 중, 완료 카운트와 진료실 1·2·3 현황
-- **접수 · 대기열** — 대기 중 / 진료 중 / 완료 보드. 환자명, 접수 코드, 진료실로 검색하고 호출·완료 처리
-- **상태 전이** — `대기 중` → `호출` → `완료`. 완료된 접수는 이 데모 동작으로 다시 열리지 않음
-- **가상 접수 추가** — `DEMO-P-` 코드의 가상 환자를 대기열에 추가
-- **예약 · 진료실 일정** — 읽기 전용 타임라인. 도착·예약 상태와 진료실 배정 표시. 실제 예약을 생성하지 않음
-- **가상 차트** — 방문 목록에서 읽기 전용 샘플 차트 상세 패널을 엽니다. 개인정보, 진단, 처방, 실제 진료기록 없음
-- **운영 체크리스트** — 가상 운영 항목 4개를 토글하면 진행률이 갱신됨
-- **4단계 가이드 데모** — 가상 접수 등록 → 진료실 호출 → 가상 차트 열기 → 완료 처리
-- **역할 전환 (UI 시뮬레이션)** — 관리자, 의사, 접수 직원. 보이는 메뉴만 바뀌며 권한 검사가 아님
-- **반응형 레이아웃** — 화면 크기에 맞춘 레이아웃, 모바일 메뉴, 상세 패널
+- **Dashboard** — counts for reception, waiting, in consultation, and completed, plus the status of exam rooms 1, 2, and 3
+- **Reception · waiting queue** — boards for waiting / in consultation / completed. Search by patient name, reception code, or exam room, then call or complete a visit
+- **Status transitions** — `대기 중` (waiting) → `호출` (called) → `완료` (completed). A completed reception cannot be reopened through this demo action
+- **Add a synthetic reception** — add a synthetic patient with a `DEMO-P-` code to the waiting queue
+- **Appointments · exam-room schedule** — read-only timeline. Shows arrival and reservation status and exam-room assignment. Does not create real appointments
+- **Sample chart** — open a read-only sample chart detail panel from the visit list. No personal information, diagnoses, prescriptions, or real clinical records
+- **Operations checklist** — toggle four synthetic operations items to update progress
+- **Four-step guided demo** — register a synthetic reception → call to an exam room → open a sample chart → mark complete
+- **Role switching (UI simulation)** — administrator, physician, reception staff. Only the visible menus change; this is not an authorization check
+- **Responsive layout** — layout that fits the screen size, a mobile menu, and a detail panel
 
-| 역할 | 보이는 화면 |
+| Role | Visible screens |
 | --- | --- |
-| 관리자 | 대시보드, 접수 · 대기, 예약 · 일정, 진료 작업, 운영 체크 |
-| 의사 | 대시보드, 예약 · 일정, 진료 작업 |
-| 접수 직원 | 대시보드, 접수 · 대기, 예약 · 일정, 운영 체크 |
+| Administrator | Dashboard, reception · waiting, appointments · schedule, clinical work, operations check |
+| Physician | Dashboard, appointments · schedule, clinical work |
+| Reception staff | Dashboard, reception · waiting, appointments · schedule, operations check |
 
-모든 조작은 브라우저 메모리에서만 이루어지며 새로고침 시 초기화됩니다. 데모 소스에는 서버 요청, 쿠키, 로컬 저장소가 없고, 공개 범위 테스트가 `fetch`, `XMLHttpRequest`, `WebSocket`, 외부 URL, `localStorage`, `sessionStorage`를 막습니다. 역할 전환은 **보안 권한 구현이 아닌 UI 시뮬레이션**입니다.
+Every interaction happens only in browser memory and is reset on refresh. The demo source has no server requests, cookies, or local storage, and the public-scope tests block `fetch`, `XMLHttpRequest`, `WebSocket`, external URLs, `localStorage`, and `sessionStorage`. Role switching is a **UI simulation, not a security-authorization implementation**.
 
 ### Workflow
 
 ```mermaid
 flowchart LR
-    A[가상 접수 등록] --> B[대기 중]
-    B --> C[호출]
-    C --> D[가상 차트 확인]
-    D --> E[완료]
+    A[Register synthetic reception] --> B[Waiting]
+    B --> C[Called]
+    C --> D[Review sample chart]
+    D --> E[Completed]
 ```
 
 ```mermaid
@@ -61,35 +75,35 @@ flowchart TD
     C --> D[Synthetic fixtures]
 ```
 
-가이드 데모는 위 접수 흐름을 브라우저 안에서만 진행합니다. 아래 구조도는 이 공개 쇼케이스만 설명하며, 배포 토폴로지나 비공개 백엔드가 아닙니다.
+The guided demo walks through the reception flow above only inside the browser. The structure diagram below describes this public showcase only; it is not a deployment topology or a private backend.
 
 ### Quickstart
 
-Node.js 20 이상. 외부 패키지를 설치하지 않습니다.
+Node.js 20 or newer. No external packages are installed.
 
 ```bash
 npm run serve
 ```
 
-브라우저에서 `http://127.0.0.1:4173`에 접속합니다. `tools/serve.mjs`는 `demo/`만 제공하고 `127.0.0.1:4173`에 바인딩합니다. 데모 파일만 확인하려면 `demo/index.html`을 정적 웹 서버로 제공해도 됩니다.
+Open `http://127.0.0.1:4173` in a browser. `tools/serve.mjs` serves only `demo/` and binds to `127.0.0.1:4173`. To inspect only the demo files, you can also serve `demo/index.html` with a static web server.
 
 ```bash
 npm test
 ```
 
-`node --test tests/*.test.mjs`로 합성 데이터, 상태 전이, 검색, 역할별 메뉴, 공개 범위 경계를 확인합니다. GitHub Actions `Verify public showcase`는 push와 pull request에서 Node.js 22로 `npm test`를 실행합니다.
+`node --test tests/*.test.mjs` checks synthetic data, status transitions, search, role-specific menus, and public-scope boundaries. GitHub Actions `Verify public showcase` runs `npm test` on Node.js 22 for pushes and pull requests.
 
 ### Tech Stack
 
-| 영역 | 사용 기술 |
+| Area | Technology |
 | --- | --- |
 | UI | HTML, CSS, vanilla JavaScript ES modules |
-| 상태 | 브라우저 메모리의 합성 데이터 (`demo/model.mjs`, `demo/sample-data.mjs`) |
-| 아이콘 | 저장소에 포함된 Lucide SVG (`demo/icons.mjs`) |
-| 로컬 서버 | Node.js `http` (`tools/serve.mjs`), 외부 패키지 없음 |
-| 테스트 | Node.js 내장 테스트 러너 |
+| State | Synthetic data in browser memory (`demo/model.mjs`, `demo/sample-data.mjs`) |
+| Icons | Lucide SVG included in the repository (`demo/icons.mjs`) |
+| Local server | Node.js `http` (`tools/serve.mjs`), no external packages |
+| Tests | Node.js built-in test runner |
 | CI | GitHub Actions, Node.js 22 |
-| 공개 데모 | [ideonq-clinic.vercel.app](https://ideonq-clinic.vercel.app) |
+| Public demo | [ideonq-clinic.vercel.app](https://ideonq-clinic.vercel.app) |
 
 ### Repository Structure
 
@@ -116,31 +130,19 @@ npm test
 └── THIRD_PARTY.md
 ```
 
-### 프로젝트 범위
+### Project scope
 
-| 포함 | 포함하지 않음 |
+| Included | Not included |
 | --- | --- |
-| 독립형 HTML/CSS/JavaScript UI | 원본 비공개 Flutter 앱 전체 코드 |
-| 합성 데이터와 로컬 상호작용 | 인증·인가, 의료정보 암호화 구현 |
-| 화면 흐름과 기술 문서 | API 서버, PostgreSQL, 마이그레이션 |
-| 자동 테스트, 정적 파일 | 백업·복구, 운영 인프라, 비밀값 |
+| Standalone HTML/CSS/JavaScript UI | Full source of the original private Flutter app |
+| Synthetic data and local interaction | Authentication, authorization, and medical-information encryption implementations |
+| Screen flows and technical documentation | API server, PostgreSQL, migrations |
+| Automated tests, static files | Backup and recovery, operations infrastructure, secrets |
 
-이 데모는 제품의 **업무 흐름과 인터페이스를 설명하기 위한 축약본**입니다. 실제 진료기록 작성, 개인정보 처리, 의료기관 운영, 보안 수준 증명 또는 실서비스 배포에 사용하면 안 됩니다.
+This demo is a **shortened version intended to explain the product’s workflow and interface**. It must not be used to write real clinical records, process personal information, operate a medical institution, prove a security level, or deploy a live service.
 
-공개/비공개 분리 원칙은 [공개 범위](docs/PUBLIC-SCOPE.md), 단순화한 구조는 [아키텍처](docs/ARCHITECTURE.md)를 참고하세요.
-아이콘의 라이선스 고지는 [THIRD_PARTY.md](THIRD_PARTY.md)에 있습니다. 보안·개인정보 안내는 [SECURITY.md](SECURITY.md)에 있습니다.
-
-## English
-
-IDEONQ Clinic Public Showcase is a **standalone, offline, synthetic-data UI demo** illustrating clinic reception and waiting queues, appointments, sample chart views, and staff operations.
-
-**[Launch the interactive web demo](https://ideonq-clinic.vercel.app)** — includes a four-step guided workflow, responsive layout, and synthetic chart drawer.
-
-- No API calls, sign-in, cookies, analytics, browser storage, or external dependencies.
-- All sample patients, appointments and clinic names are explicitly fictional.
-- Changes remain in memory and are reset on refresh.
-- Switching roles only changes the demonstration UI; it does not implement authorization.
-- The private clinical backend, source history, database migrations, credentials, and operations configuration are **not included**.
+See [public scope](docs/PUBLIC-SCOPE.md) for the public/private separation principles, and [architecture](docs/ARCHITECTURE.md) for the simplified structure.
+Icon license notices are in [THIRD_PARTY.md](THIRD_PARTY.md). Security and privacy guidance is in [SECURITY.md](SECURITY.md).
 
 Run `npm run serve`, open `http://127.0.0.1:4173`, and run `npm test` for the local test suite (Node.js 20+).
 
